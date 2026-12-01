@@ -1,13 +1,8 @@
 name: Subscription request notifications
 on:
   schedule:
-    - cron: '7,22,37,52 * * * *'
+    - cron: '0 2 * * 1'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - scripts/notify_subscription_requests.js
-      - .github/workflows/subscription-requests.yml
 permissions:
   contents: read
 concurrency:
@@ -30,6 +25,5 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
-          CHECK_SUBSCRIPTION_CONNECTION: ${{ github.event_name == 'push' && 'true' || 'false' }}
           EMAIL_USER: ${{ secrets.EMAIL_USER }}
           EMAIL_PASS: ${{ secrets.EMAIL_PASS }}
