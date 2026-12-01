@@ -1,4 +1,4 @@
-const allowedOrigin = "https://jjiiw0n.github.io";
+const allowedOrigin = "https://taketezy.github.io";
 const cors = { "Access-Control-Allow-Origin": allowedOrigin, "Access-Control-Allow-Headers": "authorization, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS", "Vary": "Origin" };
 function respond(status: number, body: object) {
  return new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" } });
