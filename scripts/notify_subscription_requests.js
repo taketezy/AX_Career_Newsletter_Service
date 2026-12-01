@@ -25,7 +25,7 @@ async function notify() {
     if (!requests.length) return;
     const transport = nodemailer.createTransport({
         service: 'gmail',
-        auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS }
+        auth: { user: process.env.EMAIL_USER.trim(), pass: process.env.EMAIL_PASS.replace(/\s+/g, '') }
     });
     let failed = false;
     for (const request of requests) {
