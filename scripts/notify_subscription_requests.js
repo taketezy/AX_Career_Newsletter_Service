@@ -2,7 +2,24 @@ require('dotenv').config();
 const nodemailer = require('nodemailer');
 const supabase = require('../lib/supabase');
 
+async function checkConnection() {
+    const publicKey = process.env.SUPABASE_ANON_KEY;
+    if (!publicKey) throw new Error('Public connection key missing');
+    const endpoint = process.env.SUPABASE_URL + '/functions/v1/newsletter-request';
+    const headers = { 'Content-Type': 'application/json', apikey: publicKey,
+        Authorization: 'Bearer ' + publicKey, Origin: 'https://jjiiw0n.github.io' };
+    const invalid = await fetch(endpoint, { method: 'POST', headers,
+        body: JSON.stringify({ email: 'invalid', consent: true }), signal: AbortSignal.timeout(20000) });
+    if (invalid.status !== 400) throw new Error('Invalid submissions were not rejected');
+    const response = await fetch(endpoint, { method: 'POST', headers,
+        body: JSON.stringify({ email: 'newsletter-connection-test@example.com', consent: true }),
+        signal: AbortSignal.timeout(20000) });
+    if (!response.ok || (await response.json()).ok !== true) throw new Error('Request endpoint check failed');
+    console.log('Public request endpoint verified');
+}
+
 async function notify() {
+    if (process.env.CHECK_SUBSCRIPTION_CONNECTION === 'true') await checkConnection();
     const { data: requests, error } = await supabase.rpc('claim_newsletter_requests');
     if (error) throw new Error('Could not claim subscription requests');
     if (!requests.length) return;
@@ -19,7 +36,7 @@ async function notify() {
             await transport.sendMail({
                 from: process.env.EMAIL_USER,
                 to: process.env.EMAIL_USER,
-                subject: '[Newsletter request] New subscription request',
+                subject: (request.email === 'newsletter-connection-test@example.com' ? '[TEST] ' : '') + '[Newsletter request] New subscription request',
                 messageId: '<newsletter-request-' + request.id + '@notifications.local>',
                 text: 'Subscription request\n\nEmail: ' + request.email +
                     '\nRequested at (KST): ' + timestamp
