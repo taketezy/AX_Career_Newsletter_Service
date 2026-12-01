@@ -7,7 +7,7 @@ async function checkConnection() {
     if (!publicKey) throw new Error('Public connection key missing');
     const endpoint = process.env.SUPABASE_URL + '/functions/v1/newsletter-request';
     const headers = { 'Content-Type': 'application/json', apikey: publicKey,
-        Authorization: 'Bearer ' + publicKey, Origin: 'https://jjiiw0n.github.io' };
+        Authorization: 'Bearer ' + publicKey, Origin: 'https://taketezy.github.io' };
     const invalid = await fetch(endpoint, { method: 'POST', headers,
         body: JSON.stringify({ email: 'invalid', consent: true }), signal: AbortSignal.timeout(20000) });
     if (invalid.status !== 400) throw new Error('Invalid submissions were not rejected');
