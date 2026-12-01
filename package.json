@@ -11,16 +11,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jjiiw0n/AX_datascience_FinalProject.git"
+    "url": "git+https://github.com/taketezy/AX_datascience_FinalProject.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/jjiiw0n/AX_datascience_FinalProject/issues"
+    "url": "https://github.com/taketezy/AX_datascience_FinalProject/issues"
   },
-  "homepage": "https://github.com/jjiiw0n/AX_datascience_FinalProject#readme",
+  "homepage": "https://github.com/taketezy/AX_datascience_FinalProject#readme",
   "dependencies": {
     "@supabase/supabase-js": "^2.111.0",
     "dotenv": "^16.4.7",
