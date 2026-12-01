@@ -149,7 +149,7 @@ GitHub Actions가 매일 정해진 시간에 서비스를 실행합니다.
 ## 1. 저장소 내려받기
 
 ```bash
-git clone https://github.com/jjiiw0n/AX_datascience_FinalProject.git
+git clone https://github.com/taketezy/AX_datascience_FinalProject.git
 cd AX_datascience_FinalProject
 ```
 
@@ -353,6 +353,6 @@ legacy/
 
 # 👤 Author
 
-**jjiiw0n**
+**taketezy**
 
-GitHub: [jjiiw0n/AX_datascience_FinalProject](https://github.com/jjiiw0n/AX_datascience_FinalProject)
+GitHub: [taketezy/AX_datascience_FinalProject](https://github.com/taketezy/AX_datascience_FinalProject)
