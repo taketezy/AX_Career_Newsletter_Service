@@ -45,7 +45,8 @@ async function notify() {
                 .update({ notified_at: new Date().toISOString(), claimed_at: null, claim_token: null })
                 .eq('id', request.id).eq('claim_token', request.claim_token);
             if (updateError) throw new Error('Could not acknowledge delivery');
-        } catch {
+        } catch (error) {
+            console.error('Notification delivery failed', error.code || 'ACK_FAILED', error.responseCode || '');
             failed = true;
             // Leave the claim in place. A later run retries after the lease expires.
         }
