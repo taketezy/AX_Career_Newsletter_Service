@@ -68,15 +68,7 @@ jobs:
 
       - name: Run Monitor Service
         if: ${{ inputs.check_only != true && inputs.check_shipbuilding != true && inputs.check_engineering != true }}
-        run: |
-          if [[ "$GITHUB_EVENT_NAME" == "schedule" ]]; then
-            kst_time=$(TZ=Asia/Seoul date +%H%M)
-            if [[ "$kst_time" < "1107" || "$kst_time" > "1159" ]]; then
-              echo "::warning::Skipping scheduled newsletter outside 11:07–11:59 KST (current time: $kst_time KST)."
-              exit 0
-            fi
-          fi
-          node monitor_v2.js
+        run: node monitor_v2.js
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
